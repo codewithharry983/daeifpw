@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Regional Bus &amp; Rail Live Alerts</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #0b1120;
+        color: #e2e8f0;
+      }
+      header {
+        background: #111827;
+        padding: 18px 28px;
+        border-bottom: 1px solid #1f2937;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      main {
+        max-width: 880px;
+        margin: 28px auto;
+        padding: 0 20px;
+      }
+      .alert-banner {
+        background: #7f1d1d;
+        color: #fecaca;
+        padding: 14px 18px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+      .sub-link {
+        color: #475569;
+        text-decoration: underline;
+      }
+      button:focus {
+        outline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span>Metro Regional Transit Authority</span>
+      <nav aria-label="Main routes">
+        <a href="#routes" style="color: #93c5fd">Routes</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Live Commuter Service Advisories</h1>
+      <div class="alert-banner">
+        Route 204 Airport Express: Detour via North Ring Corridor through Friday.
+      </div>
+
+      <h3>Station Accessibility &amp; Elevator Updates</h3>
+      <p>
+        Need historic timetable archives? Visit the <a href="#archive" class="sub-link">PDF timetable folder</a>.
+      </p>
+
+      <img src="/assets/eyeglasses-ref.jpg" width="320" height="160" style="object-fit: cover; border-radius: 8px" />
+
+      <form style="margin-top: 20px">
+        <input type="search" name="station" placeholder="Search stop code or station name" style="padding: 10px; width: 260px" />
+        <button type="submit" aria-label=""></button>
+      </form>
+    </main>
+  </body>
+</html>

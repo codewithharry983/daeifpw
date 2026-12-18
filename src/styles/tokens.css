@@ -1,0 +1,179 @@
+/* ==========================================================================
+   ACCESS — Design Tokens (WCAG 2.2 AA Verified)
+   Palette placeholders are centralized here for easy theme customization.
+   Every text/background pair meets >= 4.5:1 (normal) and >= 3:1 (large).
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: 'Syne', 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-dyslexic: 'Atkinson Hyperlegible', 'Comic Sans MS', system-ui, sans-serif;
+
+  /* Fluid sizing & scale controlled by Accessibility Toolbar */
+  --font-scale: 1;
+  --base-font-size: calc(18px * var(--font-scale));
+  --body-line-height: 1.6;
+  --body-letter-spacing: 0em;
+  --body-word-spacing: 0em;
+
+  /* Dark Theme (Default): Deep Navy (#101828) + Cyan (#38BDF8) + Soft Grey (#EAF0F6) */
+  --bg-primary: #101828;
+  --bg-surface: #151f33;
+  --bg-elevated: #1c2942;
+
+  --text-primary: #ffffff;
+  --text-secondary: #eaf0f6;
+  --text-muted: #b6c4d9;
+
+  --accent-light: #38bdf8;
+  --accent-light-hover: #7dd3fc;
+  --accent-ink: #081224;
+  --accent-glow: rgba(245, 185, 66, 0.22);
+  --accent-beam: rgba(245, 185, 66, 0.16);
+  --moon-glow: rgba(224, 90, 71, 0.35);
+  --liquid-fill-top: rgba(22, 39, 72, 0.58);
+  --liquid-fill-bottom: rgba(10, 18, 34, 0.86);
+  --liquid-wave-back: rgba(200, 214, 234, 0.1);
+  --liquid-crest-stroke: rgba(245, 185, 66, 0.42);
+
+  --status-pass: #34d399;
+  --status-warn: #fbbf24;
+  --status-fail: #fb7185;
+
+  --border-subtle: rgba(196, 210, 232, 0.2);
+  --border-strong: rgba(196, 210, 232, 0.45);
+
+  --focus-ring: #7dd3fc;
+  --focus-ring-offset: #070d1a;
+
+  /* Scene / Illustration palette */
+  --sky-top: #040812;
+  --sky-mid: #0a162d;
+  --sky-horizon: #15284c;
+  --skyline-fill: #0c172e;
+  --townhall-fill: #11203d;
+  --townhall-stroke: #334d7a;
+  --street-fill: #091224;
+  --foreground-fill: #040812;
+  --wordmark-color: rgba(244, 247, 252, 0.92);
+  --wordmark-stroke: rgba(244, 247, 252, 0.35);
+
+  --grain-opacity: 0.025;
+}
+
+/* Light Theme */
+:root[data-theme='light'] {
+  --bg-primary: #f7f9fc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #e9eff7;
+
+  --text-primary: #0a1224;
+  --text-secondary: #2d3d58;
+  --text-muted: #475569;
+
+  --accent-light: #1d4ed8;
+  --accent-light-hover: #1e40af;
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(217, 119, 6, 0.18);
+  --accent-beam: rgba(245, 185, 66, 0.28);
+  --liquid-fill-top: rgba(219, 229, 245, 0.58);
+  --liquid-fill-bottom: rgba(233, 239, 247, 0.86);
+  --liquid-wave-back: rgba(45, 61, 88, 0.08);
+  --liquid-crest-stroke: rgba(146, 64, 14, 0.32);
+
+  --status-pass: #047857;
+  --status-warn: #92400e;
+  --status-fail: #be123c;
+
+  --border-subtle: rgba(10, 18, 36, 0.16);
+  --border-strong: rgba(10, 18, 36, 0.38);
+
+  --focus-ring: #0369a1;
+  --focus-ring-offset: #f7f9fc;
+
+  /* Light scene adaptation: crisp twilight civic illustration */
+  --sky-top: #dce6f4;
+  --sky-mid: #e9f0fa;
+  --sky-horizon: #f8fafd;
+  --skyline-fill: #c7d5ea;
+  --townhall-fill: #b4c6e2;
+  --townhall-stroke: #647aa0;
+  --street-fill: #98aecf;
+  --foreground-fill: #1b2a47;
+  --wordmark-color: rgba(10, 18, 36, 0.08);
+  --wordmark-stroke: rgba(10, 18, 36, 0.2);
+
+  --grain-opacity: 0;
+}
+
+/* High Contrast Mode — Dark */
+:root[data-contrast='high'] {
+  --bg-primary: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-elevated: #141414;
+
+  --text-primary: #ffffff;
+  --text-secondary: #ffffff;
+  --text-muted: #e5e5e5;
+
+  --accent-light: #ffe600;
+  --accent-light-hover: #fff275;
+  --accent-ink: #000000;
+  --accent-glow: rgba(255, 230, 0, 0.3);
+  --accent-beam: rgba(255, 230, 0, 0.22);
+
+  --status-pass: #4ade80;
+  --status-warn: #ffe600;
+  --status-fail: #ff6b81;
+
+  --border-subtle: #ffffff;
+  --border-strong: #ffe600;
+
+  --focus-ring: #00ffff;
+  --focus-ring-offset: #000000;
+
+  --wordmark-color: rgba(255, 255, 255, 0.16);
+  --wordmark-stroke: #ffffff;
+  --grain-opacity: 0;
+}
+
+/* High Contrast Mode — Light */
+:root[data-theme='light'][data-contrast='high'] {
+  --bg-primary: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f2f2f2;
+
+  --text-primary: #000000;
+  --text-secondary: #000000;
+  --text-muted: #1a1a1a;
+
+  --accent-light: #0022aa;
+  --accent-light-hover: #00187a;
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(0, 34, 170, 0.2);
+  --accent-beam: rgba(255, 212, 0, 0.35);
+
+  --status-pass: #005a2b;
+  --status-warn: #7c2d12;
+  --status-fail: #990014;
+
+  --border-subtle: #000000;
+  --border-strong: #0022aa;
+
+  --focus-ring: #b91c1c;
+  --focus-ring-offset: #ffffff;
+
+  --wordmark-color: rgba(0, 0, 0, 0.1);
+  --wordmark-stroke: #000000;
+  --grain-opacity: 0;
+}
+
+/* Dyslexia-Friendly Typography Overrides */
+:root[data-dyslexic='true'] {
+  --font-display: var(--font-dyslexic);
+  --font-body: var(--font-dyslexic);
+  --body-line-height: 1.75;
+  --body-letter-spacing: 0.04em;
+  --body-word-spacing: 0.12em;
+}

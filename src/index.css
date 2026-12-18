@@ -1,0 +1,243 @@
+@import './styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: var(--base-font-size);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: var(--body-line-height);
+    letter-spacing: var(--body-letter-spacing);
+    word-spacing: var(--body-word-spacing);
+    scroll-behavior: auto; /* Lenis handles smooth scroll when enabled */
+    scroll-padding-top: 5.5rem;
+    scroll-padding-bottom: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :root[data-dyslexic='true'] h1,
+  :root[data-dyslexic='true'] h2,
+  :root[data-dyslexic='true'] h3,
+  :root[data-dyslexic='true'] h4 {
+    letter-spacing: 0.02em;
+  }
+
+  /* WCAG 2.2 AA Focus Appearance: >=3px thick, >=3:1 contrast, never hidden */
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  /* Minimum 44x44px target utility */
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Underline all links toggle */
+:root[data-underline-links='true'] a:not(.no-force-underline) {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 4px !important;
+}
+
+/* Pause all animations & reduce motion safety */
+:root[data-pause-animations='true'] *,
+:root[data-pause-animations='true'] *::before,
+:root[data-pause-animations='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  animation-play-state: paused !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-reduce-motion='false']) *,
+  html:not([data-reduce-motion='false']) *::before,
+  html:not([data-reduce-motion='false']) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+:root[data-reduce-motion='true'] *,
+:root[data-reduce-motion='true'] *::before,
+:root[data-reduce-motion='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Skip Links: invisible until focused */
+.skip-links {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  pointer-events: none;
+}
+
+.skip-link {
+  position: absolute;
+  transform: translateY(-200%);
+  background: var(--accent-light);
+  color: var(--accent-ink);
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  pointer-events: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.skip-link:focus {
+  position: static;
+  transform: translateY(0);
+}
+
+/* Subtle film grain overlay (disabled automatically in high-contrast & light mode) */
+.ambient-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hero warm beam sweep animation (single calm sweep, <= 1 cycle, no flashing) */
+@keyframes heroBeamSweep {
+  0% {
+    transform: translate3d(-45%, -8%, 0) rotate(-14deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(18%, 0%, 0) rotate(-6deg);
+    opacity: 0.92;
+  }
+}
+
+.hero-beam {
+  animation: heroBeamSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Line-mask reveal helper — overflow becomes visible when motion is disabled so text-spacing overrides never clip */
+.line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+:root[data-reduce-motion='true'] .line-mask,
+:root[data-pause-animations='true'] .line-mask {
+  overflow: visible;
+}
+
+/* Disable sticky header on very short viewports (e.g., 400% zoom) to prevent Focus Not Obscured (WCAG 2.4.11) */
+@media (max-height: 480px) {
+  .site-header {
+    position: relative;
+  }
+}
+
+/* Gentle GPU-composited horizontal liquid wave drift */
+@keyframes liquidWaveDrift {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes liquidWaveDriftReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.liquid-wave-front {
+  animation: liquidWaveDrift 18s linear infinite;
+  will-change: transform;
+}
+
+.liquid-wave-back {
+  animation: liquidWaveDriftReverse 26s linear infinite;
+  will-change: transform;
+}
+
+/* Hide translucent fill in High-Contrast mode to preserve pure contrast */
+:root[data-contrast='high'] .liquid-fill-backdrop {
+  display: none;
+}
+
+/* ThreeUI full-viewport frame container */
+.shader-frame {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 100vh;
+}
+
+.line-mask-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+@keyframes panelPopIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.a11y-panel-in {
+  animation: panelPopIn 0.24s cubic-bezier(0.2, 0.7, 0.1, 1) forwards;
+  will-change: transform, opacity;
+}
+
+button,
+a {
+  transition-property: color, background-color, border-color, transform, box-shadow, opacity;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.1, 1);
+}

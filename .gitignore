@@ -1,0 +1,19 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local runtime audit database & logs
+server/data/scans.json
+*.log
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

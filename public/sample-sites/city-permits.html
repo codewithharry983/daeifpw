@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Metro City Online Building &amp; Street Permit Application</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #f8fafc;
+        color: #1e293b;
+      }
+      .top-bar {
+        background: #0f172a;
+        color: #f8fafc;
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .container {
+        max-width: 820px;
+        margin: 32px auto;
+        padding: 24px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+      }
+      /* Intentional low-contrast subtitle & notice for real axe-core detection */
+      .muted-notice {
+        color: #a1a9b5;
+        background: #ffffff;
+        font-size: 14px;
+      }
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin: 20px 0;
+      }
+      .permit-tile {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 16px;
+      }
+      .permit-tile h4 {
+        margin: 0 0 8px 0;
+      }
+      .form-row {
+        margin-bottom: 14px;
+      }
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 15px;
+      }
+      /* Intentional removed focus outline for real keyboard visibility check */
+      *:focus {
+        outline: none;
+      }
+      .fake-submit {
+        display: inline-block;
+        background: #f59e0b;
+        color: #ffffff;
+        padding: 12px 20px;
+        border-radius: 6px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .icon-help {
+        background: #1d4ed8;
+        color: #ffffff;
+        border: 0;
+        border-radius: 999px;
+        width: 36px;
+        height: 36px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar">
+      <div style="font-size: 20px; font-weight: 700">Metro Civic Permits Portal</div>
+      <div>
+        <a href="#status" style="color: #93c5fd; margin-right: 16px">Check Status</a>
+        <a href="#faq" style="color: #93c5fd">Help</a>
+      </div>
+    </div>
+
+    <div class="container">
+      <img src="/assets/citnc-campus.jpg" width="760" height="220" style="object-fit: cover; border-radius: 8px" />
+      <h2 style="margin-top: 16px">Submit Right-of-Way &amp; Renovation Request</h2>
+      <p class="muted-notice">
+        Notice: Applications received after 4:00 PM are queued for next-business-day municipal inspection review.
+      </p>
+
+      <div class="card-grid">
+        <div class="permit-tile">
+          <h4>Residential Electrical Permit</h4>
+          <p>Required before upgrading main service panels.</p>
+        </div>
+        <div class="permit-tile">
+          <h4>Street Occupancy Pass</h4>
+          <p>Needed for scaffolding or sidewalk access closures.</p>
+        </div>
+      </div>
+
+      <form>
+        <div class="form-row">
+          <input type="text" placeholder="Applicant Full Legal Name" />
+        </div>
+        <div class="form-row">
+          <input type="email" placeholder="Contact Email Address" />
+        </div>
+        <div class="form-row">
+          <input type="text" placeholder="Parcel ID (Example: 14-088-203)" tabindex="3" />
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <div class="fake-submit" onclick="alert('Demo form submitted')">Submit Permit</div>
+          <button type="button" class="icon-help">?</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

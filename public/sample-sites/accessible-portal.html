@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accessible Civic Library Portal — Reference Example</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #0f172a;
+        color: #f8fafc;
+        line-height: 1.6;
+      }
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip-link:focus {
+        position: fixed;
+        left: 16px;
+        top: 16px;
+        background: #f5b942;
+        color: #060913;
+        padding: 10px 16px;
+        font-weight: 700;
+        border-radius: 6px;
+      }
+      :focus-visible {
+        outline: 3px solid #f5b942;
+        outline-offset: 3px;
+      }
+      header,
+      main,
+      footer {
+        max-width: 840px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .card {
+        background: #1e293b;
+        border: 1px solid #475569;
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 16px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      input {
+        width: 100%;
+        max-width: 380px;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #94a3b8;
+        background: #0f172a;
+        color: #f8fafc;
+      }
+      button {
+        margin-top: 12px;
+        padding: 10px 18px;
+        border-radius: 6px;
+        border: 0;
+        background: #f5b942;
+        color: #0f172a;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#library-main">Skip to main content</a>
+    <header>
+      <nav aria-label="Library navigation">
+        <a href="#events" style="color: #93c5fd; margin-right: 16px">Events</a>
+        <a href="#reserve" style="color: #93c5fd">Reserve a Room</a>
+      </nav>
+    </header>
+    <main id="library-main">
+      <h1>Public Civic Library Catalog &amp; Room Booking</h1>
+      <p>Search accessible audiobooks, Braille resources, and quiet study rooms across municipal branches.</p>
+      <section class="card" aria-labelledby="search-heading">
+        <h2 id="search-heading">Find a Branch or Book</h2>
+        <form>
+          <label for="catalog-query">Book Title or Branch Name</label>
+          <input id="catalog-query" type="text" />
+          <div>
+            <button type="submit">Search Catalog</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <p>Public Library Accessibility Office · WCAG 2.2 AA Verified Layout</p>
+    </footer>
+  </body>
+</html>
